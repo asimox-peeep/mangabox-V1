@@ -1,0 +1,6 @@
+{
+  "appId": "com.sponteam.mangabox",
+  "appName": "MangaBox",
+  "webDir": ".",
+  "bundledWebRuntime": false
+}

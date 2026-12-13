@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#100d18">
+  <meta name="description" content="MangaBox — قارئ مانجا متعدد المصادر مع ترجمة الشاشة.">
+  <title>MangaBox Ultimate</title>
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="icon" href="./assets/icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <button class="icon-btn" id="menuBtn" aria-label="القائمة">☰</button>
+    <a class="brand" href="./"><span class="brand-mark">M</span><span>Manga<span class="accent">Box</span></span></a>
+    <div class="top-actions">
+      <button class="icon-btn" id="langBtn" title="Language">ع</button>
+      <button class="icon-btn" id="themeBtn" title="Theme">◐</button>
+    </div>
+  </header>
+
+  <aside class="sidebar" id="sidebar">
+    <button class="nav-link active" data-view="home">⌂ <span data-i18n="home">الرئيسية</span></button>
+    <button class="nav-link" data-view="library">▣ <span data-i18n="library">مكتبتي</span></button>
+    <button class="nav-link" data-view="history">◷ <span data-i18n="history">سجل القراءة</span></button>
+    <button class="nav-link" data-view="reader">▤ <span data-i18n="reader">القارئ</span></button>
+    <div class="sidebar-bottom">
+      <div class="source-pill"><span class="dot"></span><span id="sourceStatus">MangaDex عبر Worker</span></div>
+      <button class="nav-link" data-view="settings">⚙ <span data-i18n="settings">الإعدادات</span></button>
+    </div>
+  </aside>
+
+  <main class="main">
+    <section class="view active" id="homeView">
+      <div class="hero">
+        <div>
+          <p class="eyebrow">YOUR NEXT CHAPTER STARTS HERE</p>
+          <h1>اكتشف عالمك<br><span class="gradient-text">صفحة بعد صفحة.</span></h1>
+          <p class="hero-copy">مكتبتك، قارئك، وترجمة الشاشة في مكان واحد.</p>
+          <div class="search-row">
+            <input id="searchInput" type="search" placeholder="ابحث عن مانجا..." autocomplete="off">
+            <button class="primary-btn" id="searchBtn">بحث</button>
+          </div>
+        </div>
+        <div class="hero-art" aria-hidden="true"><div class="orb"></div><div class="hero-letter">漫</div><div class="hero-chip">READ • DISCOVER • REPEAT</div></div>
+      </div>
+      <div class="section-heading"><div><p class="eyebrow">DISCOVER</p><h2 id="resultsTitle">الأكثر شعبية</h2></div><span class="muted" id="resultCount"></span></div>
+      <div class="status-line" id="homeStatus">يتم الاتصال بالمصدر...</div>
+      <div class="manga-grid" id="mangaGrid"></div>
+    </section>
+
+    <section class="view" id="detailView">
+      <button class="back-btn" data-back>← العودة</button>
+      <div id="detailContent"></div>
+    </section>
+
+    <section class="view" id="readerView">
+      <div class="reader-toolbar">
+        <button class="back-btn" data-back>← المكتبة</button>
+        <div class="reader-title" id="readerTitle">MangaBox Reader</div>
+        <div class="reader-controls">
+          <button class="small-btn" id="readingModeBtn">عمودي</button>
+          <button class="small-btn" id="fullscreenBtn">⛶ ملء الشاشة</button>
+          <button class="small-btn" id="screenTranslateBtn">文 ترجمة الشاشة</button>
+        </div>
+      </div>
+      <div class="reader-notice" id="readerNotice">اختر مانجا وفصلاً لبدء القراءة.</div>
+      <div class="pages vertical" id="pages"></div>
+      <div class="chapter-nav">
+        <button class="secondary-btn" id="prevChapterBtn">الفصل السابق</button>
+        <button class="secondary-btn" id="nextChapterBtn">الفصل التالي</button>
+      </div>
+    </section>
+
+    <section class="view" id="libraryView">
+      <div class="section-heading"><div><p class="eyebrow">YOUR COLLECTION</p><h2>مكتبتي</h2></div></div>
+      <div class="manga-grid" id="libraryGrid"></div>
+      <p class="muted empty-state" id="libraryEmpty">لم تضف أي مانجا إلى مكتبتك بعد.</p>
+    </section>
+
+    <section class="view" id="historyView">
+      <div class="section-heading"><div><p class="eyebrow">CONTINUE READING</p><h2>سجل القراءة</h2></div></div>
+      <div class="manga-grid" id="historyGrid"></div>
+      <p class="muted empty-state" id="historyEmpty">سيظهر تقدم قراءتك هنا.</p>
+    </section>
+
+    <section class="view" id="settingsView">
+      <div class="section-heading"><div><p class="eyebrow">PREFERENCES</p><h2>الإعدادات</h2></div></div>
+      <div class="settings-card">
+        <label>رابط Cloudflare Worker</label>
+        <input id="workerUrl" type="url" value="https://mangabox-api.lahrechriad9.workers.dev" dir="ltr">
+        <label>لغة الواجهة</label>
+        <select id="uiLanguage"><option value="ar">العربية</option><option value="en">English</option><option value="fr">Français</option></select>
+        <label>مصادر القراءة</label>
+        <div class="source-row"><span>MangaDex</span><span class="tag live">متصل عبر Worker</span></div>
+        <div class="source-row"><span>مصدر API مخصص</span><span class="tag">قابل للإعداد</span></div>
+        <label>رابط مصدر API مخصص (اختياري)</label>
+        <input id="customSourceUrl" type="url" placeholder="https://your-api.example">
+        <p class="hint">المصدر المخصص يحتاج إلى API متوافق يعيد بيانات بصيغة موثقة في README. لا نقوم بجلب مواقع عشوائية أو تجاوز حمايتها.</p>
+        <div class="divider"></div>
+        <h3>ترجمة الشاشة</h3>
+        <p class="hint">تحتاج إلى مشاركة الشاشة بإذن منك، ومكتبة OCR، وخدمة ترجمة متوافقة مع LibreTranslate API.</p>
+        <label>رابط خدمة الترجمة</label>
+        <input id="translatorUrl" type="url" placeholder="https://your-translation-server/translate" dir="ltr">
+        <label>API Key (اختياري حسب مزود الخدمة)</label>
+        <input id="translatorKey" type="password" placeholder="لا تضع مفتاحاً سرياً في موقع عام">
+        <button class="primary-btn" id="saveSettingsBtn">حفظ الإعدادات</button>
+        <p class="hint warning">تنبيه: لا تضع مفاتيح سرية في JavaScript المنشور على GitHub Pages. استخدم Worker وسيطاً لحفظ المفاتيح.</p>
+      </div>
+    </section>
+  </main>
+
+  <div class="modal hidden" id="translatorModal" role="dialog" aria-modal="true" aria-labelledby="translatorHeading">
+    <div class="modal-card translator-card">
+      <button class="modal-close" id="closeTranslator">×</button>
+      <p class="eyebrow">LIVE SCREEN OCR</p>
+      <h2 id="translatorHeading">ترجمة الشاشة</h2>
+      <p class="hint">ابدأ مشاركة نافذة أو تبويب أو شاشة. ستتم معالجة لقطة بموافقتك فقط.</p>
+      <div class="translator-actions">
+        <button class="primary-btn" id="startCaptureBtn">بدء مشاركة الشاشة</button>
+        <button class="secondary-btn" id="captureNowBtn" disabled>التقاط وترجمة الآن</button>
+        <button class="secondary-btn" id="stopCaptureBtn" disabled>إيقاف المشاركة</button>
+      </div>
+      <video id="screenVideo" autoplay muted playsinline></video>
+      <canvas id="captureCanvas" hidden></canvas>
+      <div class="translation-result" id="translationResult">ستظهر النصوص المستخرجة والترجمة هنا.</div>
+      <p class="hint">ملاحظة: مشاركة الشاشة تتطلب متصفحاً يدعم Screen Capture API، وOCR لا يضمن قراءة كل الخطوط أو النصوص المتحركة بدقة.</p>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status"></div>
+  <script src="https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js"></script>
+  <script src="./app.js"></script>
+</body>
+</html>
